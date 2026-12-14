@@ -1,0 +1,26 @@
+topology n=100 degree>=10 reached=100 sends=1212 duplicate_ratio=0.918 mean_hops=1.949 max_hops=3
+PASS topology.flood.deg10.full_reach
+PASS topology.flood.deg10.dup_bounded
+topology n=100 degree>=20 reached=100 sends=2430 duplicate_ratio=0.959 mean_hops=1.717 max_hops=2
+PASS topology.flood.deg20.full_reach
+PASS topology.flood.deg20.dup_bounded
+topology n=100 degree>=50 reached=100 sends=5886 duplicate_ratio=0.983 mean_hops=1.343 max_hops=2
+PASS topology.flood.deg50.full_reach
+PASS topology.flood.deg50.dup_bounded
+partition side=67 reached=67 quorum67=67 quorum_reachable=True
+PASS partition.k67.isolated
+PASS partition.k67.quorum_verdict
+partition side=50 reached=50 quorum67=67 quorum_reachable=False
+PASS partition.k50.isolated
+PASS partition.k50.quorum_verdict
+partition side=33 reached=33 quorum67=67 quorum_reachable=False
+PASS partition.k33.isolated
+PASS partition.k33.quorum_verdict
+churn removed=10 alive=90 reached=90 reach_ratio=1.000 mean_hops=1.921
+PASS churn.p10.reach_reported
+churn removed=30 alive=70 reached=70 reach_ratio=1.000 mean_hops=1.913
+PASS churn.p30.reach_reported
+churn removed=50 alive=50 reached=50 reach_ratio=1.000 mean_hops=1.918
+PASS churn.p50.reach_reported
+UNTESTABLE live-overlay.gossip no node binary was run; relay timing/suppression unverified
+SUMMARY topology_fail=0

@@ -1,0 +1,1840 @@
+{
+  "api_versions": {
+    "apiBetaVersion": {
+      "source": "include/xrpl/protocol/ApiVersion.h:61",
+      "value": 3
+    },
+    "apiInvalidVersion": {
+      "source": "include/xrpl/protocol/ApiVersion.h:55",
+      "value": 0
+    },
+    "apiMaximumSupportedVersion": {
+      "source": "include/xrpl/protocol/ApiVersion.h:57",
+      "value": 2
+    },
+    "apiMinimumSupportedVersion": {
+      "source": "include/xrpl/protocol/ApiVersion.h:56",
+      "value": 1
+    }
+  },
+  "conditions": [
+    {
+      "expr": "0",
+      "name": "NO_CONDITION",
+      "source": "src/xrpld/rpc/detail/Handler.h:39"
+    },
+    {
+      "expr": "1",
+      "name": "NEEDS_NETWORK_CONNECTION",
+      "source": "src/xrpld/rpc/detail/Handler.h:40"
+    },
+    {
+      "expr": "1 << 1",
+      "name": "NEEDS_CURRENT_LEDGER",
+      "source": "src/xrpld/rpc/detail/Handler.h:41"
+    },
+    {
+      "expr": "1 << 2",
+      "name": "NEEDS_CLOSED_LEDGER",
+      "source": "src/xrpld/rpc/detail/Handler.h:42"
+    }
+  ],
+  "config_ports": [
+    {
+      "port": 5005,
+      "protocol": "http",
+      "section": "port_rpc_admin_local",
+      "source": "cfg/postfiatd-example.cfg:1443"
+    },
+    {
+      "port": 2559,
+      "protocol": "peer",
+      "section": "port_peer",
+      "source": "cfg/postfiatd-example.cfg:1449"
+    },
+    {
+      "port": 6006,
+      "protocol": "ws",
+      "section": "port_ws_admin_local",
+      "source": "cfg/postfiatd-example.cfg:1459"
+    },
+    {
+      "port": 50051,
+      "section": "port_grpc",
+      "source": "cfg/postfiatd-example.cfg:1466"
+    },
+    {
+      "port": 6005,
+      "protocol": "wss",
+      "section": "port_ws_public",
+      "source": "cfg/postfiatd-example.cfg:1471"
+    }
+  ],
+  "counts": {
+    "config_ports": 5,
+    "error_codes": 71,
+    "error_codes_http_explicit": 67,
+    "gating_sites": 15,
+    "gating_sites_matched": 15,
+    "grpc_methods": 4,
+    "limits": 11,
+    "peer_message_types": 21,
+    "peer_messages": 28,
+    "resource_charges": 16,
+    "rpc_admin": 23,
+    "rpc_commands": 74
+  },
+  "error_codes": [
+    {
+      "code": 1,
+      "code_name": "rpcBAD_SYNTAX",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:46",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Syntax error.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:65",
+      "token": "badSyntax"
+    },
+    {
+      "code": 2,
+      "code_name": "rpcJSON_RPC",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:47",
+      "http_explicit": true,
+      "http_status": 500,
+      "message": "JSON-RPC transport error.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:84",
+      "token": "json_rpc"
+    },
+    {
+      "code": 3,
+      "code_name": "rpcFORBIDDEN",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:48",
+      "http_explicit": true,
+      "http_status": 403,
+      "message": "Bad credentials.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:77",
+      "token": "forbidden"
+    },
+    {
+      "code": 4,
+      "code_name": "rpcWRONG_NETWORK",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:50",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Wrong network.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:99",
+      "token": "wrongNetwork"
+    },
+    {
+      "code": 6,
+      "code_name": "rpcNO_PERMISSION",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:53",
+      "http_explicit": true,
+      "http_status": 401,
+      "message": "You don't have permission for this command.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:100",
+      "token": "noPermission"
+    },
+    {
+      "code": 7,
+      "code_name": "rpcNO_EVENTS",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:54",
+      "http_explicit": true,
+      "http_status": 405,
+      "message": "Current transport does not support events.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:97",
+      "token": "noEvents"
+    },
+    {
+      "code": 9,
+      "code_name": "rpcTOO_BUSY",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:56",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "The server is too busy to help you now.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:114",
+      "token": "tooBusy"
+    },
+    {
+      "code": 10,
+      "code_name": "rpcSLOW_DOWN",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:57",
+      "http_explicit": true,
+      "http_status": 429,
+      "message": "You are placing too much load on the server.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:106",
+      "token": "slowDown"
+    },
+    {
+      "code": 11,
+      "code_name": "rpcHIGH_FEE",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:58",
+      "http_explicit": true,
+      "http_status": 402,
+      "message": "Current transaction fee exceeds your limit.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:78",
+      "token": "highFee"
+    },
+    {
+      "code": 12,
+      "code_name": "rpcNOT_ENABLED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:59",
+      "http_explicit": true,
+      "http_status": 501,
+      "message": "Not enabled in configuration.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:90",
+      "token": "notEnabled"
+    },
+    {
+      "code": 13,
+      "code_name": "rpcNOT_READY",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:60",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Not ready to handle this request.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:92",
+      "token": "notReady"
+    },
+    {
+      "code": 14,
+      "code_name": "rpcAMENDMENT_BLOCKED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:61",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Amendment blocked, need upgrade.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:56",
+      "token": "amendmentBlocked"
+    },
+    {
+      "code": 15,
+      "code_name": "rpcNO_CLOSED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:64",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Closed ledger is unavailable.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:94",
+      "token": "noClosed"
+    },
+    {
+      "code": 16,
+      "code_name": "rpcNO_CURRENT",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:65",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Current ledger is unavailable.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:95",
+      "token": "noCurrent"
+    },
+    {
+      "code": 17,
+      "code_name": "rpcNO_NETWORK",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:66",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Not synced to the network.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:98",
+      "token": "noNetwork"
+    },
+    {
+      "code": 18,
+      "code_name": "rpcNOT_SYNCED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:67",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Not synced to the network.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:96",
+      "token": "notSynced"
+    },
+    {
+      "code": 19,
+      "code_name": "rpcACT_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:70",
+      "http_explicit": false,
+      "http_status": 200,
+      "message": "Account not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:53",
+      "token": "actNotFound"
+    },
+    {
+      "code": 21,
+      "code_name": "rpcLGR_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:72",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "Ledger not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:87",
+      "token": "lgrNotFound"
+    },
+    {
+      "code": 22,
+      "code_name": "rpcLGR_NOT_VALIDATED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:73",
+      "http_explicit": true,
+      "http_status": 202,
+      "message": "Ledger not validated.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:88",
+      "token": "lgrNotValidated"
+    },
+    {
+      "code": 23,
+      "code_name": "rpcMASTER_DISABLED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:74",
+      "http_explicit": true,
+      "http_status": 403,
+      "message": "Master key is disabled.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:89",
+      "token": "masterDisabled"
+    },
+    {
+      "code": 29,
+      "code_name": "rpcTXN_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:80",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "Transaction not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:115",
+      "token": "txnNotFound"
+    },
+    {
+      "code": 30,
+      "code_name": "rpcINVALID_HOTWALLET",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:81",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Invalid hotwallet.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:82",
+      "token": "invalidHotWallet"
+    },
+    {
+      "code": 31,
+      "code_name": "rpcINVALID_PARAMS",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:84",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Invalid parameters.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:81",
+      "token": "invalidParams"
+    },
+    {
+      "code": 32,
+      "code_name": "rpcUNKNOWN_COMMAND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:85",
+      "http_explicit": true,
+      "http_status": 405,
+      "message": "Unknown method.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:116",
+      "token": "unknownCmd"
+    },
+    {
+      "code": 33,
+      "code_name": "rpcNO_PF_REQUEST",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:86",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "No pathfinding request in progress.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:101",
+      "token": "noPathRequest"
+    },
+    {
+      "code": 35,
+      "code_name": "rpcACT_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:90",
+      "http_explicit": false,
+      "http_status": 200,
+      "message": "Account malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:52",
+      "token": "actMalformed"
+    },
+    {
+      "code": 36,
+      "code_name": "rpcALREADY_MULTISIG",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:91",
+      "http_explicit": false,
+      "http_status": 200,
+      "message": "Already multisigned.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:54",
+      "token": "alreadyMultisig"
+    },
+    {
+      "code": 37,
+      "code_name": "rpcALREADY_SINGLE_SIG",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:92",
+      "http_explicit": false,
+      "http_status": 200,
+      "message": "Already single-signed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:55",
+      "token": "alreadySingleSig"
+    },
+    {
+      "code": 40,
+      "code_name": "rpcBAD_FEATURE",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:95",
+      "http_explicit": true,
+      "http_status": 500,
+      "message": "Feature unknown or invalid.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:60",
+      "token": "badFeature"
+    },
+    {
+      "code": 41,
+      "code_name": "rpcBAD_ISSUER",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:96",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Issuer account malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:61",
+      "token": "badIssuer"
+    },
+    {
+      "code": 42,
+      "code_name": "rpcBAD_MARKET",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:97",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "No such market.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:62",
+      "token": "badMarket"
+    },
+    {
+      "code": 43,
+      "code_name": "rpcBAD_SECRET",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:98",
+      "http_explicit": true,
+      "http_status": 403,
+      "message": "Secret does not match account.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:63",
+      "token": "badSecret"
+    },
+    {
+      "code": 44,
+      "code_name": "rpcBAD_SEED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:99",
+      "http_explicit": true,
+      "http_status": 403,
+      "message": "Disallowed seed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:64",
+      "token": "badSeed"
+    },
+    {
+      "code": 45,
+      "code_name": "rpcCHANNEL_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:100",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Payment channel is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:66",
+      "token": "channelMalformed"
+    },
+    {
+      "code": 46,
+      "code_name": "rpcCHANNEL_AMT_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:101",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Payment channel amount is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:67",
+      "token": "channelAmtMalformed"
+    },
+    {
+      "code": 47,
+      "code_name": "rpcCOMMAND_MISSING",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:102",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Missing command entry.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:68",
+      "token": "commandMissing"
+    },
+    {
+      "code": 48,
+      "code_name": "rpcDST_ACT_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:103",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Destination account is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:70",
+      "token": "dstActMalformed"
+    },
+    {
+      "code": 49,
+      "code_name": "rpcDST_ACT_MISSING",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:104",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Destination account not provided.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:71",
+      "token": "dstActMissing"
+    },
+    {
+      "code": 50,
+      "code_name": "rpcDST_ACT_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:105",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "Destination account not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:72",
+      "token": "dstActNotFound"
+    },
+    {
+      "code": 51,
+      "code_name": "rpcDST_AMT_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:106",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Destination amount/currency/issuer is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:73",
+      "token": "dstAmtMalformed"
+    },
+    {
+      "code": 52,
+      "code_name": "rpcDST_AMT_MISSING",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:107",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Destination amount/currency/issuer is missing.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:74",
+      "token": "dstAmtMissing"
+    },
+    {
+      "code": 53,
+      "code_name": "rpcDST_ISR_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:108",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Destination issuer is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:75",
+      "token": "dstIsrMalformed"
+    },
+    {
+      "code": 57,
+      "code_name": "rpcLGR_IDXS_INVALID",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:112",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Ledger indexes invalid.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:85",
+      "token": "lgrIdxsInvalid"
+    },
+    {
+      "code": 58,
+      "code_name": "rpcLGR_IDX_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:113",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Ledger index malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:86",
+      "token": "lgrIdxMalformed"
+    },
+    {
+      "code": 62,
+      "code_name": "rpcPUBLIC_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:117",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Public key is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:103",
+      "token": "publicMalformed"
+    },
+    {
+      "code": 63,
+      "code_name": "rpcSIGNING_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:118",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Signing of transaction is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:105",
+      "token": "signingMalformed"
+    },
+    {
+      "code": 64,
+      "code_name": "rpcSENDMAX_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:119",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "SendMax amount malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:104",
+      "token": "sendMaxMalformed"
+    },
+    {
+      "code": 65,
+      "code_name": "rpcSRC_ACT_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:120",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Source account is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:107",
+      "token": "srcActMalformed"
+    },
+    {
+      "code": 66,
+      "code_name": "rpcSRC_ACT_MISSING",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:121",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Source account not provided.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:108",
+      "token": "srcActMissing"
+    },
+    {
+      "code": 67,
+      "code_name": "rpcSRC_ACT_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:122",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "Source account not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:109",
+      "token": "srcActNotFound"
+    },
+    {
+      "code": 68,
+      "code_name": "rpcDELEGATE_ACT_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:123",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "Delegate account not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:110",
+      "token": "delegateActNotFound"
+    },
+    {
+      "code": 69,
+      "code_name": "rpcSRC_CUR_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:124",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Source currency is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:111",
+      "token": "srcCurMalformed"
+    },
+    {
+      "code": 70,
+      "code_name": "rpcSRC_ISR_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:125",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Source issuer is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:112",
+      "token": "srcIsrMalformed"
+    },
+    {
+      "code": 71,
+      "code_name": "rpcSTREAM_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:126",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Stream malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:113",
+      "token": "malformedStream"
+    },
+    {
+      "code": 72,
+      "code_name": "rpcATX_DEPRECATED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:127",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Use the new API or specify a ledger range.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:58",
+      "token": "deprecated"
+    },
+    {
+      "code": 73,
+      "code_name": "rpcINTERNAL",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:130",
+      "http_explicit": true,
+      "http_status": 500,
+      "message": "Internal error.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:79",
+      "token": "internal"
+    },
+    {
+      "code": 74,
+      "code_name": "rpcNOT_IMPL",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:131",
+      "http_explicit": true,
+      "http_status": 501,
+      "message": "Not implemented.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:91",
+      "token": "notImpl"
+    },
+    {
+      "code": 75,
+      "code_name": "rpcNOT_SUPPORTED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:132",
+      "http_explicit": true,
+      "http_status": 501,
+      "message": "Operation not supported.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:93",
+      "token": "notSupported"
+    },
+    {
+      "code": 76,
+      "code_name": "rpcBAD_KEY_TYPE",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:133",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Bad key type.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:59",
+      "token": "badKeyType"
+    },
+    {
+      "code": 77,
+      "code_name": "rpcDB_DESERIALIZATION",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:134",
+      "http_explicit": true,
+      "http_status": 502,
+      "message": "Database deserialization error.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:69",
+      "token": "dbDeserialization"
+    },
+    {
+      "code": 78,
+      "code_name": "rpcEXCESSIVE_LGR_RANGE",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:135",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Ledger range exceeds 1000.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:76",
+      "token": "excessiveLgrRange"
+    },
+    {
+      "code": 79,
+      "code_name": "rpcINVALID_LGR_RANGE",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:136",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Ledger range is invalid.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:80",
+      "token": "invalidLgrRange"
+    },
+    {
+      "code": 80,
+      "code_name": "rpcEXPIRED_VALIDATOR_LIST",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:137",
+      "http_explicit": true,
+      "http_status": 503,
+      "message": "Validator list expired.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:57",
+      "token": "unlBlocked"
+    },
+    {
+      "code": 92,
+      "code_name": "rpcOBJECT_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:143",
+      "http_explicit": true,
+      "http_status": 404,
+      "message": "The requested object was not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:102",
+      "token": "objectNotFound"
+    },
+    {
+      "code": 93,
+      "code_name": "rpcISSUE_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:146",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Issue is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:83",
+      "token": "issueMalformed"
+    },
+    {
+      "code": 94,
+      "code_name": "rpcORACLE_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:149",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Oracle request is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:117",
+      "token": "oracleMalformed"
+    },
+    {
+      "code": 95,
+      "code_name": "rpcBAD_CREDENTIALS",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:152",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Credentials do not exist, are not accepted, or have expired.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:118",
+      "token": "badCredentials"
+    },
+    {
+      "code": 96,
+      "code_name": "rpcTX_SIGNED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:155",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Transaction should not be signed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:119",
+      "token": "transactionSigned"
+    },
+    {
+      "code": 97,
+      "code_name": "rpcDOMAIN_MALFORMED",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:158",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Domain is malformed.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:120",
+      "token": "domainMalformed"
+    },
+    {
+      "code": 98,
+      "code_name": "rpcENTRY_NOT_FOUND",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:161",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Entry not found.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:121",
+      "token": "entryNotFound"
+    },
+    {
+      "code": 99,
+      "code_name": "rpcUNEXPECTED_LEDGER_TYPE",
+      "enum_source": "include/xrpl/protocol/ErrorCodes.h:162",
+      "http_explicit": true,
+      "http_status": 400,
+      "message": "Unexpected ledger type.",
+      "source": "src/libxrpl/protocol/ErrorCodes.cpp:122",
+      "token": "unexpectedLedgerType"
+    }
+  ],
+  "gating_sites": [
+    {
+      "matched": true,
+      "name": "too_busy_gate",
+      "source": "src/xrpld/rpc/detail/RPCHandler.cpp:139"
+    },
+    {
+      "matched": true,
+      "name": "command_missing_gate",
+      "source": "src/xrpld/rpc/detail/RPCHandler.cpp:145"
+    },
+    {
+      "matched": true,
+      "name": "admin_gate",
+      "source": "src/xrpld/rpc/detail/RPCHandler.cpp:166"
+    },
+    {
+      "matched": true,
+      "name": "no_permission_gate",
+      "source": "src/xrpld/rpc/detail/RPCHandler.cpp:167"
+    },
+    {
+      "matched": true,
+      "name": "condition_gate_call",
+      "source": "src/xrpld/rpc/detail/RPCHandler.cpp:169"
+    },
+    {
+      "matched": true,
+      "name": "amendment_blocked_gate",
+      "source": "src/xrpld/rpc/detail/Handler.h:85"
+    },
+    {
+      "matched": true,
+      "name": "expired_validator_list_gate",
+      "source": "src/xrpld/rpc/detail/Handler.h:91"
+    },
+    {
+      "matched": true,
+      "name": "not_synced_gate",
+      "source": "src/xrpld/rpc/detail/Handler.h:102"
+    },
+    {
+      "matched": true,
+      "name": "ws_slow_down_gate",
+      "source": "src/xrpld/rpc/detail/ServerHandler.cpp:435"
+    },
+    {
+      "matched": true,
+      "name": "ws_forbidden_gate",
+      "source": "src/xrpld/rpc/detail/ServerHandler.cpp:485"
+    },
+    {
+      "matched": true,
+      "name": "ws_malformed_charge",
+      "source": "src/xrpld/rpc/detail/ServerHandler.cpp:467"
+    },
+    {
+      "matched": true,
+      "name": "request_size_gate",
+      "source": "src/xrpld/rpc/detail/ServerHandler.cpp:343"
+    },
+    {
+      "matched": true,
+      "name": "peer_message_size_gate",
+      "source": "src/xrpld/overlay/detail/ProtocolMessage.h:372"
+    },
+    {
+      "matched": true,
+      "name": "peer_ping_size_gate",
+      "source": "src/xrpld/overlay/detail/ProtocolMessage.h:389"
+    },
+    {
+      "matched": true,
+      "name": "unlimited_roles",
+      "source": "src/xrpld/rpc/detail/Role.cpp:127"
+    }
+  ],
+  "grpc_methods": [
+    {
+      "method": "GetLedger",
+      "source": "include/xrpl/proto/org/xrpl/rpc/v1/xrp_ledger.proto:19"
+    },
+    {
+      "method": "GetLedgerEntry",
+      "source": "include/xrpl/proto/org/xrpl/rpc/v1/xrp_ledger.proto:22"
+    },
+    {
+      "method": "GetLedgerData",
+      "source": "include/xrpl/proto/org/xrpl/rpc/v1/xrp_ledger.proto:25"
+    },
+    {
+      "method": "GetLedgerDiff",
+      "source": "include/xrpl/proto/org/xrpl/rpc/v1/xrp_ledger.proto:29"
+    }
+  ],
+  "limits": [
+    {
+      "matched": true,
+      "name": "peer_max_message_size",
+      "note": "megabytes(64); reject at >= limit (ProtocolMessage.h)",
+      "source": "src/xrpld/overlay/Message.h:34",
+      "unit": "bytes",
+      "value": 67108864
+    },
+    {
+      "matched": true,
+      "name": "peer_max_ping_size",
+      "note": "kilobytes(1); reject ping above limit incl. header",
+      "source": "src/xrpld/overlay/Message.h:37",
+      "unit": "bytes",
+      "value": 1024
+    },
+    {
+      "matched": true,
+      "name": "rpc_max_request_size",
+      "note": "HTTP/WS request size ceiling in ServerHandler",
+      "source": "src/xrpld/rpc/detail/Tuning.h:66",
+      "unit": "bytes",
+      "value": 1000000
+    },
+    {
+      "matched": true,
+      "name": "rpc_max_job_queue_clients",
+      "note": "non-unlimited roles get rpcTOO_BUSY above this queue depth",
+      "source": "src/xrpld/rpc/detail/Tuning.h:64",
+      "unit": "jobs",
+      "value": 500
+    },
+    {
+      "matched": true,
+      "name": "rpc_max_pathfinds_in_progress",
+      "note": "",
+      "source": "src/xrpld/rpc/detail/Tuning.h:62",
+      "unit": "pathfinds",
+      "value": 2
+    },
+    {
+      "matched": true,
+      "name": "rpc_max_pathfind_job_count",
+      "note": "",
+      "source": "src/xrpld/rpc/detail/Tuning.h:63",
+      "unit": "jobs",
+      "value": 50
+    },
+    {
+      "matched": true,
+      "name": "ledger_data_binary_page_length",
+      "note": "",
+      "source": "src/xrpld/rpc/detail/Tuning.h:69",
+      "unit": "pages",
+      "value": 2048
+    },
+    {
+      "matched": true,
+      "name": "ledger_data_json_page_length",
+      "note": "",
+      "source": "src/xrpld/rpc/detail/Tuning.h:72",
+      "unit": "pages",
+      "value": 256
+    },
+    {
+      "matched": true,
+      "name": "overlay_max_tx_queue_size",
+      "note": "",
+      "source": "src/xrpld/overlay/ReduceRelayCommon.h:59",
+      "unit": "transactions",
+      "value": 10000
+    },
+    {
+      "matched": true,
+      "name": "peers_in_max_ceiling",
+      "note": "config rejected above this",
+      "source": "src/xrpld/core/detail/Config.cpp:549",
+      "unit": "peers",
+      "value": 1000
+    },
+    {
+      "matched": true,
+      "name": "peers_out_max_range",
+      "note": "config rejected outside range",
+      "source": "src/xrpld/core/detail/Config.cpp:559",
+      "unit": "peers",
+      "value": [
+        10,
+        1000
+      ]
+    }
+  ],
+  "peer_message_types": [
+    {
+      "name": "mtMANIFESTS",
+      "source": "include/xrpl/proto/ripple.proto:8",
+      "value": 2
+    },
+    {
+      "name": "mtPING",
+      "source": "include/xrpl/proto/ripple.proto:9",
+      "value": 3
+    },
+    {
+      "name": "mtCLUSTER",
+      "source": "include/xrpl/proto/ripple.proto:10",
+      "value": 5
+    },
+    {
+      "name": "mtENDPOINTS",
+      "source": "include/xrpl/proto/ripple.proto:11",
+      "value": 15
+    },
+    {
+      "name": "mtTRANSACTION",
+      "source": "include/xrpl/proto/ripple.proto:12",
+      "value": 30
+    },
+    {
+      "name": "mtGET_LEDGER",
+      "source": "include/xrpl/proto/ripple.proto:13",
+      "value": 31
+    },
+    {
+      "name": "mtLEDGER_DATA",
+      "source": "include/xrpl/proto/ripple.proto:14",
+      "value": 32
+    },
+    {
+      "name": "mtPROPOSE_LEDGER",
+      "source": "include/xrpl/proto/ripple.proto:15",
+      "value": 33
+    },
+    {
+      "name": "mtSTATUS_CHANGE",
+      "source": "include/xrpl/proto/ripple.proto:16",
+      "value": 34
+    },
+    {
+      "name": "mtHAVE_SET",
+      "source": "include/xrpl/proto/ripple.proto:17",
+      "value": 35
+    },
+    {
+      "name": "mtVALIDATION",
+      "source": "include/xrpl/proto/ripple.proto:18",
+      "value": 41
+    },
+    {
+      "name": "mtGET_OBJECTS",
+      "source": "include/xrpl/proto/ripple.proto:19",
+      "value": 42
+    },
+    {
+      "name": "mtVALIDATORLIST",
+      "source": "include/xrpl/proto/ripple.proto:20",
+      "value": 54
+    },
+    {
+      "name": "mtSQUELCH",
+      "source": "include/xrpl/proto/ripple.proto:21",
+      "value": 55
+    },
+    {
+      "name": "mtVALIDATORLISTCOLLECTION",
+      "source": "include/xrpl/proto/ripple.proto:22",
+      "value": 56
+    },
+    {
+      "name": "mtPROOF_PATH_REQ",
+      "source": "include/xrpl/proto/ripple.proto:23",
+      "value": 57
+    },
+    {
+      "name": "mtPROOF_PATH_RESPONSE",
+      "source": "include/xrpl/proto/ripple.proto:24",
+      "value": 58
+    },
+    {
+      "name": "mtREPLAY_DELTA_REQ",
+      "source": "include/xrpl/proto/ripple.proto:25",
+      "value": 59
+    },
+    {
+      "name": "mtREPLAY_DELTA_RESPONSE",
+      "source": "include/xrpl/proto/ripple.proto:26",
+      "value": 60
+    },
+    {
+      "name": "mtHAVE_TRANSACTIONS",
+      "source": "include/xrpl/proto/ripple.proto:27",
+      "value": 63
+    },
+    {
+      "name": "mtTRANSACTIONS",
+      "source": "include/xrpl/proto/ripple.proto:28",
+      "value": 64
+    }
+  ],
+  "peer_messages": [
+    {
+      "message": "TMManifest",
+      "source": "include/xrpl/proto/ripple.proto:38"
+    },
+    {
+      "message": "TMManifests",
+      "source": "include/xrpl/proto/ripple.proto:43"
+    },
+    {
+      "message": "TMClusterNode",
+      "source": "include/xrpl/proto/ripple.proto:53"
+    },
+    {
+      "message": "TMLoadSource",
+      "source": "include/xrpl/proto/ripple.proto:62"
+    },
+    {
+      "message": "TMCluster",
+      "source": "include/xrpl/proto/ripple.proto:69"
+    },
+    {
+      "message": "TMLink",
+      "source": "include/xrpl/proto/ripple.proto:75"
+    },
+    {
+      "message": "TMPublicKey",
+      "source": "include/xrpl/proto/ripple.proto:80"
+    },
+    {
+      "message": "TMTransaction",
+      "source": "include/xrpl/proto/ripple.proto:99"
+    },
+    {
+      "message": "TMTransactions",
+      "source": "include/xrpl/proto/ripple.proto:106"
+    },
+    {
+      "message": "TMStatusChange",
+      "source": "include/xrpl/proto/ripple.proto:125"
+    },
+    {
+      "message": "TMProposeSet",
+      "source": "include/xrpl/proto/ripple.proto:137"
+    },
+    {
+      "message": "TMHaveTransactionSet",
+      "source": "include/xrpl/proto/ripple.proto:160"
+    },
+    {
+      "message": "TMValidatorList",
+      "source": "include/xrpl/proto/ripple.proto:166"
+    },
+    {
+      "message": "TMValidatorListCollection",
+      "source": "include/xrpl/proto/ripple.proto:181"
+    },
+    {
+      "message": "TMValidation",
+      "source": "include/xrpl/proto/ripple.proto:188"
+    },
+    {
+      "message": "TMEndpoints",
+      "source": "include/xrpl/proto/ripple.proto:200"
+    },
+    {
+      "message": "TMIndexedObject",
+      "source": "include/xrpl/proto/ripple.proto:217"
+    },
+    {
+      "message": "TMGetObjectByHash",
+      "source": "include/xrpl/proto/ripple.proto:225"
+    },
+    {
+      "message": "TMLedgerNode",
+      "source": "include/xrpl/proto/ripple.proto:245"
+    },
+    {
+      "message": "TMGetLedger",
+      "source": "include/xrpl/proto/ripple.proto:267"
+    },
+    {
+      "message": "TMLedgerData",
+      "source": "include/xrpl/proto/ripple.proto:284"
+    },
+    {
+      "message": "TMPing",
+      "source": "include/xrpl/proto/ripple.proto:293"
+    },
+    {
+      "message": "TMSquelch",
+      "source": "include/xrpl/proto/ripple.proto:304"
+    },
+    {
+      "message": "TMProofPathRequest",
+      "source": "include/xrpl/proto/ripple.proto:315"
+    },
+    {
+      "message": "TMProofPathResponse",
+      "source": "include/xrpl/proto/ripple.proto:321"
+    },
+    {
+      "message": "TMReplayDeltaRequest",
+      "source": "include/xrpl/proto/ripple.proto:330"
+    },
+    {
+      "message": "TMReplayDeltaResponse",
+      "source": "include/xrpl/proto/ripple.proto:334"
+    },
+    {
+      "message": "TMHaveTransactions",
+      "source": "include/xrpl/proto/ripple.proto:341"
+    }
+  ],
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "resource_charges": [
+    {
+      "charge": 6000,
+      "label": "dropped",
+      "name": "feeDrop",
+      "source": "src/libxrpl/resource/Fees.cpp:44"
+    },
+    {
+      "charge": 100,
+      "label": "exceptioned RPC",
+      "name": "feeExceptionRPC",
+      "source": "src/libxrpl/resource/Fees.cpp:35"
+    },
+    {
+      "charge": 2000,
+      "label": "heavy peer request",
+      "name": "feeHeavyBurdenPeer",
+      "source": "src/libxrpl/resource/Fees.cpp:41"
+    },
+    {
+      "charge": 3000,
+      "label": "heavy RPC",
+      "name": "feeHeavyBurdenRPC",
+      "source": "src/libxrpl/resource/Fees.cpp:37"
+    },
+    {
+      "charge": 400,
+      "label": "invalid data",
+      "name": "feeInvalidData",
+      "source": "src/libxrpl/resource/Fees.cpp:30"
+    },
+    {
+      "charge": 2000,
+      "label": "invalid signature",
+      "name": "feeInvalidSignature",
+      "source": "src/libxrpl/resource/Fees.cpp:28"
+    },
+    {
+      "charge": 2000,
+      "label": "malformed data",
+      "name": "feeMalformedData",
+      "source": "src/libxrpl/resource/Fees.cpp:31"
+    },
+    {
+      "charge": 100,
+      "label": "malformed RPC",
+      "name": "feeMalformedRPC",
+      "source": "src/libxrpl/resource/Fees.cpp:33"
+    },
+    {
+      "charge": 200,
+      "label": "malformed request",
+      "name": "feeMalformedRequest",
+      "source": "src/libxrpl/resource/Fees.cpp:26"
+    },
+    {
+      "charge": 400,
+      "label": "medium RPC",
+      "name": "feeMediumBurdenRPC",
+      "source": "src/libxrpl/resource/Fees.cpp:36"
+    },
+    {
+      "charge": 250,
+      "label": "moderate peer request",
+      "name": "feeModerateBurdenPeer",
+      "source": "src/libxrpl/resource/Fees.cpp:40"
+    },
+    {
+      "charge": 20,
+      "label": "reference RPC",
+      "name": "feeReferenceRPC",
+      "source": "src/libxrpl/resource/Fees.cpp:34"
+    },
+    {
+      "charge": 10,
+      "label": "unsatisfiable request",
+      "name": "feeRequestNoReply",
+      "source": "src/libxrpl/resource/Fees.cpp:27"
+    },
+    {
+      "charge": 1,
+      "label": "trivial peer request",
+      "name": "feeTrivialPeer",
+      "source": "src/libxrpl/resource/Fees.cpp:39"
+    },
+    {
+      "charge": 150,
+      "label": "useless data",
+      "name": "feeUselessData",
+      "source": "src/libxrpl/resource/Fees.cpp:29"
+    },
+    {
+      "charge": 4000,
+      "label": "received warning",
+      "name": "feeWarning",
+      "source": "src/libxrpl/resource/Fees.cpp:43"
+    }
+  ],
+  "roles": {
+    "source": "src/xrpld/rpc/Role.h:44",
+    "values": [
+      "GUEST",
+      "USER",
+      "IDENTIFIED",
+      "ADMIN",
+      "PROXY",
+      "FORBID"
+    ]
+  },
+  "rpc_commands": [
+    {
+      "command": "account_channels",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountChannels",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:92"
+    },
+    {
+      "command": "account_currencies",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountCurrencies",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:87"
+    },
+    {
+      "command": "account_info",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountInfo",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:86"
+    },
+    {
+      "command": "account_lines",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountLines",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:91"
+    },
+    {
+      "command": "account_nfts",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountNFTs",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:93"
+    },
+    {
+      "command": "account_objects",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountObjects",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:94"
+    },
+    {
+      "command": "account_offers",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountOffers",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:95"
+    },
+    {
+      "command": "account_tx",
+      "condition": "NO_CONDITION",
+      "handler": "doAccountTxJson",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:96"
+    },
+    {
+      "command": "amm_info",
+      "condition": "NO_CONDITION",
+      "handler": "doAMMInfo",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:97"
+    },
+    {
+      "command": "blacklist",
+      "condition": "NO_CONDITION",
+      "handler": "doBlackList",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:98"
+    },
+    {
+      "command": "book_changes",
+      "condition": "NO_CONDITION",
+      "handler": "doBookChanges",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:99"
+    },
+    {
+      "command": "book_offers",
+      "condition": "NO_CONDITION",
+      "handler": "doBookOffers",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:100"
+    },
+    {
+      "command": "can_delete",
+      "condition": "NO_CONDITION",
+      "handler": "doCanDelete",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:101"
+    },
+    {
+      "command": "channel_authorize",
+      "condition": "NO_CONDITION",
+      "handler": "doChannelAuthorize",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:102"
+    },
+    {
+      "command": "channel_verify",
+      "condition": "NO_CONDITION",
+      "handler": "doChannelVerify",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:103"
+    },
+    {
+      "command": "connect",
+      "condition": "NO_CONDITION",
+      "handler": "doConnect",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:104"
+    },
+    {
+      "command": "consensus_info",
+      "condition": "NO_CONDITION",
+      "handler": "doConsensusInfo",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:105"
+    },
+    {
+      "command": "deposit_authorized",
+      "condition": "NO_CONDITION",
+      "handler": "doDepositAuthorized",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:106"
+    },
+    {
+      "command": "exclusion_info",
+      "condition": "NO_CONDITION",
+      "handler": "doExclusionInfo",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:110"
+    },
+    {
+      "command": "feature",
+      "condition": "NO_CONDITION",
+      "handler": "doFeature",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:111"
+    },
+    {
+      "command": "fee",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doFee",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:112"
+    },
+    {
+      "command": "fetch_info",
+      "condition": "NO_CONDITION",
+      "handler": "doFetchInfo",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:113"
+    },
+    {
+      "command": "gateway_balances",
+      "condition": "NO_CONDITION",
+      "handler": "doGatewayBalances",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:114"
+    },
+    {
+      "command": "get_aggregate_price",
+      "condition": "NO_CONDITION",
+      "handler": "doGetAggregatePrice",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:116"
+    },
+    {
+      "command": "get_counts",
+      "condition": "NO_CONDITION",
+      "handler": "doGetCounts",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:115"
+    },
+    {
+      "command": "ledger",
+      "condition": "NO_CONDITION",
+      "handler": "LedgerHandler",
+      "registered_at": "src/xrpld/rpc/detail/Handler.cpp:248",
+      "role": "USER",
+      "source": "src/xrpld/rpc/handlers/LedgerHandler.h:63"
+    },
+    {
+      "command": "ledger_accept",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doLedgerAccept",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:120"
+    },
+    {
+      "command": "ledger_cleaner",
+      "condition": "NEEDS_NETWORK_CONNECTION",
+      "handler": "doLedgerCleaner",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:124"
+    },
+    {
+      "command": "ledger_closed",
+      "condition": "NEEDS_CLOSED_LEDGER",
+      "handler": "doLedgerClosed",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:128"
+    },
+    {
+      "command": "ledger_current",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doLedgerCurrent",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:129"
+    },
+    {
+      "command": "ledger_data",
+      "condition": "NO_CONDITION",
+      "handler": "doLedgerData",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:133"
+    },
+    {
+      "command": "ledger_entry",
+      "condition": "NO_CONDITION",
+      "handler": "doLedgerEntry",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:134"
+    },
+    {
+      "command": "ledger_header",
+      "condition": "NO_CONDITION",
+      "handler": "doLedgerHeader",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:135"
+    },
+    {
+      "command": "ledger_request",
+      "condition": "NO_CONDITION",
+      "handler": "doLedgerRequest",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:136"
+    },
+    {
+      "command": "log_level",
+      "condition": "NO_CONDITION",
+      "handler": "doLogLevel",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:137"
+    },
+    {
+      "command": "logrotate",
+      "condition": "NO_CONDITION",
+      "handler": "doLogRotate",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:138"
+    },
+    {
+      "command": "manifest",
+      "condition": "NO_CONDITION",
+      "handler": "doManifest",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:139"
+    },
+    {
+      "command": "nft_buy_offers",
+      "condition": "NO_CONDITION",
+      "handler": "doNFTBuyOffers",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:140"
+    },
+    {
+      "command": "nft_sell_offers",
+      "condition": "NO_CONDITION",
+      "handler": "doNFTSellOffers",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:141"
+    },
+    {
+      "command": "noripple_check",
+      "condition": "NO_CONDITION",
+      "handler": "doNoRippleCheck",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:142"
+    },
+    {
+      "command": "owner_info",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doOwnerInfo",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:143"
+    },
+    {
+      "command": "path_find",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doPathFind",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:145"
+    },
+    {
+      "command": "peer_reservations_add",
+      "condition": "NO_CONDITION",
+      "handler": "doPeerReservationsAdd",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:151"
+    },
+    {
+      "command": "peer_reservations_del",
+      "condition": "NO_CONDITION",
+      "handler": "doPeerReservationsDel",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:155"
+    },
+    {
+      "command": "peer_reservations_list",
+      "condition": "NO_CONDITION",
+      "handler": "doPeerReservationsList",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:159"
+    },
+    {
+      "command": "peers",
+      "condition": "NO_CONDITION",
+      "handler": "doPeers",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:144"
+    },
+    {
+      "command": "ping",
+      "condition": "NO_CONDITION",
+      "handler": "doPing",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:146"
+    },
+    {
+      "command": "print",
+      "condition": "NO_CONDITION",
+      "handler": "doPrint",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:147"
+    },
+    {
+      "command": "random",
+      "condition": "NO_CONDITION",
+      "handler": "doRandom",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:150"
+    },
+    {
+      "command": "ripple_path_find",
+      "condition": "NO_CONDITION",
+      "handler": "doRipplePathFind",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:163"
+    },
+    {
+      "command": "server_definitions",
+      "condition": "NO_CONDITION",
+      "handler": "doServerDefinitions",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:164"
+    },
+    {
+      "command": "server_info",
+      "condition": "NO_CONDITION",
+      "handler": "doServerInfo",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:168"
+    },
+    {
+      "command": "server_state",
+      "condition": "NO_CONDITION",
+      "handler": "doServerState",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:169"
+    },
+    {
+      "command": "sign",
+      "condition": "NO_CONDITION",
+      "handler": "doSign",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:170"
+    },
+    {
+      "command": "sign_for",
+      "condition": "NO_CONDITION",
+      "handler": "doSignFor",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:171"
+    },
+    {
+      "command": "simulate",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doSimulate",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:172"
+    },
+    {
+      "command": "stop",
+      "condition": "NO_CONDITION",
+      "handler": "doStop",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:173"
+    },
+    {
+      "command": "submit",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doSubmit",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:174"
+    },
+    {
+      "command": "submit_multisigned",
+      "condition": "NEEDS_CURRENT_LEDGER",
+      "handler": "doSubmitMultiSigned",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:175"
+    },
+    {
+      "command": "subscribe",
+      "condition": "NO_CONDITION",
+      "handler": "doSubscribe",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:198"
+    },
+    {
+      "command": "transaction_entry",
+      "condition": "NO_CONDITION",
+      "handler": "doTransactionEntry",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:179"
+    },
+    {
+      "command": "tx",
+      "condition": "NEEDS_NETWORK_CONNECTION",
+      "handler": "doTxJson",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:180"
+    },
+    {
+      "command": "tx_history",
+      "condition": "NO_CONDITION",
+      "handler": "doTxHistory",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:181"
+    },
+    {
+      "command": "tx_reduce_relay",
+      "condition": "NO_CONDITION",
+      "handler": "doTxReduceRelay",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:182"
+    },
+    {
+      "command": "unl_list",
+      "condition": "NO_CONDITION",
+      "handler": "doUnlList",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:183"
+    },
+    {
+      "command": "unsubscribe",
+      "condition": "NO_CONDITION",
+      "handler": "doUnsubscribe",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:199"
+    },
+    {
+      "command": "validation_create",
+      "condition": "NO_CONDITION",
+      "handler": "doValidationCreate",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:184"
+    },
+    {
+      "command": "validator_info",
+      "condition": "NO_CONDITION",
+      "handler": "doValidatorInfo",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:193"
+    },
+    {
+      "command": "validator_list_sites",
+      "condition": "NO_CONDITION",
+      "handler": "doValidatorListSites",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:189"
+    },
+    {
+      "command": "validator_votes",
+      "condition": "NO_CONDITION",
+      "handler": "doValidatorVotes",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:194"
+    },
+    {
+      "command": "validators",
+      "condition": "NO_CONDITION",
+      "handler": "doValidators",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:188"
+    },
+    {
+      "command": "vault_info",
+      "condition": "NO_CONDITION",
+      "handler": "doVaultInfo",
+      "role": "USER",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:195"
+    },
+    {
+      "command": "version",
+      "condition": "NO_CONDITION",
+      "handler": "VersionHandler",
+      "registered_at": "src/xrpld/rpc/detail/Handler.cpp:249",
+      "role": "USER",
+      "source": "src/xrpld/rpc/handlers/Version.h:49"
+    },
+    {
+      "command": "wallet_propose",
+      "condition": "NO_CONDITION",
+      "handler": "doWalletPropose",
+      "role": "ADMIN",
+      "source": "src/xrpld/rpc/detail/Handler.cpp:196"
+    }
+  ]
+}
